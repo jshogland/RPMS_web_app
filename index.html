@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Forest Service rangeland allotments with percent slope and tree canopy cover imagery.">
+  <title>Rangeland Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">R</div>
+    <div>
+      <p class="eyebrow">USFS · LAND &amp; VEGETATION</p>
+      <h1>Rangeland Explorer</h1>
+    </div>
+    <p class="header-note">Explore allotments, percent slope, and tree canopy cover</p>
+  </header>
+
+  <main>
+    <section class="map-section" aria-labelledby="map-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INTERACTIVE MAP</p>
+          <h2 id="map-heading">Select a rangeland allotment</h2>
+        </div>
+        <button id="exploreBtn" class="primary-button" type="button" disabled>
+          Explore selected allotment
+        </button>
+      </div>
+      <p id="appStatus" class="status-line" role="status" aria-live="polite">
+        Click an allotment polygon to select it.
+      </p>
+      <div id="downloadProgress" class="download-progress" role="status" aria-live="polite" hidden>
+        <div class="download-progress-heading">
+          <span id="downloadProgressLabel">Preparing clipped raster images…</span>
+          <span id="downloadProgressPercent">0%</span>
+        </div>
+        <progress id="downloadProgressBar" max="100" value="0" aria-label="Clipped raster download progress"></progress>
+      </div>
+      <div id="map" aria-label="Map of Forest Service rangeland allotments"></div>
+    </section>
+
+    <section id="resultsSection" class="results-section" aria-labelledby="results-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SELECTED AREA</p>
+          <h2 id="results-heading">Raster surfaces</h2>
+        </div>
+        <p id="selectedName" class="selected-name">No allotment selected</p>
+      </div>
+      <div class="figure-grid">
+        <figure class="surface-card">
+          <figcaption>
+            <span class="surface-tag slope-tag">SLOPE (%)</span>
+            <span class="figure-title">USGS 3DEP percent slope</span>
+          </figcaption>
+          <div id="slopePreview" class="preview-map" aria-label="Percent slope clipped to the selected allotment with its boundary outlined"></div>
+          <p class="figure-note">Slope is displayed as percent rise (rise/run × 100) on a 0–60% ramp; the dashed outline marks the selected boundary.</p>
+        </figure>
+        <figure class="surface-card">
+          <figcaption>
+            <span class="surface-tag tcc-tag">TCC</span>
+            <span class="figure-title">Tree canopy cover · latest service year</span>
+          </figcaption>
+          <div id="tccPreview" class="preview-map" aria-label="Tree canopy cover clipped to the selected allotment with its boundary outlined"></div>
+          <p class="figure-note">USFS NLCD tree canopy cover clipped to the selected polygon; the dashed outline marks its boundary.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="attributes-section" aria-labelledby="attributes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ALLOTMENT DETAILS</p>
+          <h2 id="attributes-heading">Attributes</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="attributeTable">
+          <caption class="sr-only">Attributes for the selected rangeland allotment</caption>
+          <tbody>
+            <tr><td class="empty-state" colspan="2">Select an allotment to view its attributes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: <a href="https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RangeManagement_01/MapServer/0" target="_blank" rel="noreferrer">USFS Rangeland Allotments</a> ·
+      <a href="https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer" target="_blank" rel="noreferrer">USGS 3DEP percent slope</a> ·
+      <a href="https://imagery.geoplatform.gov/iipp/rest/services/Vegetation/USFS_EDW_NLCD_TCC_CONUS/ImageServer" target="_blank" rel="noreferrer">USFS NLCD TCC</a></p>
+    <p>Basemap: Esri World Street Map</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/esri-leaflet@3.0.14/dist/esri-leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
